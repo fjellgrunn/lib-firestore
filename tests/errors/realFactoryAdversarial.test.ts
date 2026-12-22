@@ -6,7 +6,7 @@ import { DuplicateError } from '@fjell/core';
 const mode = vi.hoisted(() => ({ decorate: true }));
 vi.mock('../../src/errors/decorateOwnedCreate.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../src/errors/decorateOwnedCreate.js')>();
-  return { decorateOwnedCreate: (ops: any) => mode.decorate ? actual.decorateOwnedCreate(ops) : ops };
+  return { decorateOwnedCreate: (ops: any, handlerFree: boolean) => mode.decorate ? actual.decorateOwnedCreate(ops, handlerFree) : ops };
 });
 import { createFirestoreLibrary as primary } from '../../src/primary/FirestoreLibrary.js';
 import { createFirestoreLibrary as contained } from '../../src/contained/FirestoreLibrary.js';

@@ -92,7 +92,7 @@ export const createFirestoreLibrary = <
     registry!,
     definition.coordinate,
     firestore,
-    decorateOwnedCreate(operations),
+    decorateOwnedCreate(operations, true),
     definition.options
   );
 };

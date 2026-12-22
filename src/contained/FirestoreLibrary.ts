@@ -45,7 +45,7 @@ export function createFirestoreLibrary<
 
   return {
     coordinate: definition.coordinate,
-    operations: decorateOwnedCreate(Contained.wrapOperations(operations, definition.options as Contained.Options<V, S, L1, L2, L3, L4, L5>, definition.coordinate, registry)),
+    operations: decorateOwnedCreate(Contained.wrapOperations(operations, definition.options as Contained.Options<V, S, L1, L2, L3, L4, L5>, definition.coordinate, registry), true),
     options: definition.options,
     firestore,
     registry

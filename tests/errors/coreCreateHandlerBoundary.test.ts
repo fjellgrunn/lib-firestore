@@ -23,7 +23,8 @@ describe('actual Core create wrapper handler boundary', () => {
       markCreateConflict(conflict);
       throw conflict;
     }, { skipValidation: true, onError: () => handlerError });
-    const operations = decorateOwnedCreate({ create: wrapped });
+    const operations = decorateOwnedCreate({ create: wrapped }, false);
+    expect(operations.create).toBe(wrapped);
     await expect(operations.create({} as any)).rejects.toBe(handlerError);
   });
 });

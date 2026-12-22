@@ -4,7 +4,9 @@ import { findInvocationConflict, withCreateInvocation } from './createInvocation
 // Only adapter-owned operations may be decorated; external operations are untouched.
 const decorated = new WeakSet<(...args: any[]) => any>();
 
-export function decorateOwnedCreate<T extends { create: (...args: any[]) => Promise<any> }>(operations: T): T {
+export function decorateOwnedCreate<T extends { create: (...args: any[]) => Promise<any> }>(operations: T, handlerFree = false): T {
+  // Only opt in where the adapter constructs the underlying Core wrapper without onError.
+  if (!handlerFree) return operations;
   const descriptor = Object.getOwnPropertyDescriptor(operations, 'create');
   // Do not synthesize methods on partial objects or change accessor semantics.
   if (!descriptor || !('value' in descriptor) || typeof descriptor.value !== 'function' || decorated.has(descriptor.value)) return operations;

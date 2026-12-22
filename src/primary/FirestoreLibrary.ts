@@ -37,7 +37,7 @@ export const createFirestoreLibrary = <
 
   return {
     coordinate: definition.coordinate,
-    operations: decorateOwnedCreate(Primary.wrapOperations(operations as any, definition.options as Primary.Options<V, S>, definition.coordinate as any, registry)),
+    operations: decorateOwnedCreate(Primary.wrapOperations(operations as any, definition.options as Primary.Options<V, S>, definition.coordinate as any, registry), true),
     options: definition.options,
     firestore,
     registry
