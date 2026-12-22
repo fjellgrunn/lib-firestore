@@ -17,7 +17,7 @@ fjell-lib-firestore.FirestoreLibrary
 ## Installation
 
 ```bash
-npm install @fjell/lib-firestore @fjell/lib @fjell/registry firebase-admin
+npm install @fjell/lib-firestore @fjell/lib @fjell/registry @google-cloud/firestore
 ```
 
 ### v5 migration: breaking runtime and SDK requirements
@@ -32,20 +32,17 @@ The v5 release line requires Node.js 22 or newer (v4 declares Node.js 21 or newe
 
 ### Duplicate creates (behavior change)
 
-This unreleased change uses Firestore's atomic create operation, preserving an
-existing document when the key is already present. Adapter-owned factory paths
-translate duplicate failures to the shared Core `DuplicateError`; externally
-supplied component operations are not decorated. The translation relies on the
-owned Core create wrapper having no error handler. If that wiring changes, it
-must be re-evaluated to preserve handler precedence. This behavior is experimental
-and still requires independent final-head and artifact review before release.
-
-Previously, create overwrote an existing document at that key. Callers relying on
-that behavior must migrate to the library's explicit upsert operation or choose
-a different key. Concurrent creates for the same document cannot both succeed.
-See `tests/packed-firestore/README.md` for the reproducible packed emulator test.
+Version 5 uses Firestore's atomic create operation, preserving an existing
+document when the key is already present. Adapter-owned factory paths translate
+duplicate failures to the shared Core `DuplicateError`; externally supplied
+component operations are not decorated. Previously, create overwrote an existing
+document at that key. Callers relying on that behavior must migrate to the
+library's explicit upsert operation or choose a different key. Concurrent creates
+for the same document cannot both succeed.
 
 ### New FirestoreLibrary API (v4.4.12+)
+
+The following example also requires a compatible `firebase-admin` installation.
 
 ```typescript
 import { createRegistry } from '@fjell/registry';
