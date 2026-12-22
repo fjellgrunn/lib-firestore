@@ -265,19 +265,8 @@ describe('Firestore Key Type Safety for get() Operations', () => {
     it('should reject string values with clear error', async () => {
       const invalidKey = 'doc-1';
 
-      await expect(get(invalidKey)).rejects.toThrow();
-      
-      try {
-        await get(invalidKey);
-      } catch (error) {
-        // Check that an error was thrown with the right message
-        // (constructor name check skipped due to Vitest module loading issues)
-        const message = (error as Error).message;
-        if (!message.includes('is not a constructor')) {
-          expect(message).toContain('Invalid key structure');
-          expect(message).toContain('"doc-1"');
-        }
-      }
+      await expect(get(invalidKey)).rejects.toThrow('Invalid key structure');
+      expect(mockFirestore.collection).not.toHaveBeenCalled();
     });
 
     it('should reject incomplete key objects', async () => {
