@@ -20,6 +20,14 @@ fjell-lib-firestore.FirestoreLibrary
 npm install @fjell/lib-firestore @fjell/lib @fjell/registry firebase-admin
 ```
 
+### v5 migration: breaking runtime and SDK requirements
+
+The v5 release line requires Node.js 22 or newer (v4 declares Node.js 21 or newer) and `@google-cloud/firestore` `^9.4.1` (v4 uses SDK 8). This is a breaking change; stay on the v4 line if you cannot upgrade both.
+
+1. Upgrade your application runtime and CI to Node.js 22 or newer.
+2. Upgrade the Firestore SDK in your application and regenerate its lockfile. If your Firestore client comes from `firebase-admin`, use a version that resolves Firestore SDK 9.4.1 or a compatible 9.x version; do not force incompatible peer dependencies.
+3. Re-run TypeScript compilation and your emulator-backed read/write and query tests before deploying. Check that your application resolves one compatible SDK version and that timestamps and transactions still behave as expected.
+
 ## Quick Start
 
 ### New FirestoreLibrary API (v4.4.12+)
