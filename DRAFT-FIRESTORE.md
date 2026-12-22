@@ -1,0 +1,5 @@
+# DRAFT — Firestore adapter-owned create boundary
+
+Not review-approved, mergeable, or releasable. The original WIP is preserved separately. This draft puts an invocation-scoped decorator only around adapter-created operations, after Primary/Contained wrapping and on the native generic construction path. Caller-supplied component operations are unchanged.
+
+Known limitations: seven existing source tests fail due to operation-object/create identity expectations (and mock contained operations without create). More importantly, arbitrary error-handler wrapping may defeat the current cause-chain boundary; do not treat this as preserving onError precedence. Hook and validation barriers need adversarial actual-factory tests. The underlying tracker must be hardened against all hostile proxy operations. Real packed emulator tests on Node 22 and 24, zero key, concurrent winner, sole Core 5 class identity and artifact/release gates remain outstanding. The copied manifest is experimental 5.0.0-rc.0, not an authorized release. No coverage-floor or exclusion changes.

@@ -3,6 +3,7 @@ import { FirestoreLibrary as AbstractFirestoreLibrary } from '../FirestoreLibrar
 import { Item, ItemTypeArray } from '@fjell/types';
 import { Contained, Operations, Registry } from '@fjell/lib';
 import { createOperations } from './Operations.js';
+import { decorateOwnedCreate } from '../errors/decorateOwnedCreate.js';
 
 import LibLogger from '../logger.js';
 
@@ -44,7 +45,7 @@ export function createFirestoreLibrary<
 
   return {
     coordinate: definition.coordinate,
-    operations: Contained.wrapOperations(operations, definition.options as Contained.Options<V, S, L1, L2, L3, L4, L5>, definition.coordinate, registry),
+    operations: decorateOwnedCreate(Contained.wrapOperations(operations, definition.options as Contained.Options<V, S, L1, L2, L3, L4, L5>, definition.coordinate, registry)),
     options: definition.options,
     firestore,
     registry

@@ -30,6 +30,15 @@ The v5 release line requires Node.js 22 or newer (v4 declares Node.js 21 or newe
 
 ## Quick Start
 
+### Duplicate creates (behavior change)
+
+Experimental: create uses Firestore's atomic create operation and leaves an
+existing document intact. Public error translation is not yet complete; do not
+rely on a top-level `DuplicateError` until wrapper compatibility is verified.
+Previously, create overwrote an existing document at that key. Callers relying on
+that behavior must migrate to the library's explicit upsert operation, or choose
+a different key. Concurrent creates for the same document cannot both succeed.
+
 ### New FirestoreLibrary API (v4.4.12+)
 
 ```typescript

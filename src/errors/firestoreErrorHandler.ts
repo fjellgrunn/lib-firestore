@@ -9,10 +9,7 @@ import {
 /**
  * Transforms Firestore-specific errors into Fjell error types.
  *
- * Firebase SDK provides consistent string codes across all environments:
- * - 'already-exists', 'not-found', 'permission-denied', 'invalid-argument', etc.
- * - These are based on gRPC status names (not numeric gRPC codes)
- * - No numeric codes are exposed by the Firebase SDK
+ * Firestore SDKs may expose string codes or numeric gRPC status codes.
  *
  * @param error - The Firestore error to transform
  * @param itemType - The type of item being operated on
@@ -21,12 +18,17 @@ import {
  */
 export function transformFirestoreError(error: any, itemType: string, key?: any): Error {
   // Handle Firestore 'already-exists' errors
-  if (error.code === 'already-exists') {
-    return new DuplicateError(
+  if (error.code === 'already-exists' || error.code === 6) {
+    const duplicate = new DuplicateError(
       `${itemType} already exists`,
       key,
       'document'
     );
+    // Core 5.0.0 treats a zero primary key as absent when building metadata.
+    if (key && typeof key === 'object' && key.pk === 0) {
+      duplicate.errorInfo.context.key = { ...key, primary: 0 };
+    }
+    return duplicate;
   }
 
   // Handle Firestore 'not-found' errors
