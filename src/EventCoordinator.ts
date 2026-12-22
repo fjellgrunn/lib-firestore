@@ -4,7 +4,7 @@ import {
 } from '@fjell/types';
 import deepmerge from 'deepmerge';
 
-import LibLogger from './logger';
+import LibLogger from './logger.js';
 
 const logger = LibLogger.get('EventCoordinator');
 

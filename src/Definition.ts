@@ -5,9 +5,9 @@ import {
 } from '@fjell/types';
 
 import * as Library from '@fjell/lib';
-import { createCoordinate } from './Coordinate';
-import { createOptions, Options } from './Options';
-import LibLogger from './logger';
+import { createCoordinate } from './Coordinate.js';
+import { createOptions, Options } from './Options.js';
+import LibLogger from './logger.js';
 
 const logger = LibLogger.get('Definition');
 

@@ -1,9 +1,9 @@
 import { Item, ItemQuery, LocKeyArray } from "@fjell/types";
 
-import { Definition } from "../../Definition";
-import LibLogger from "../../logger";
+import { Definition } from "../../Definition.js";
+import LibLogger from "../../logger.js";
 import { Registry } from "@fjell/lib";
-import { getAllOperation } from "./all";
+import { getAllOperation } from "./all.js";
 
 const logger = LibLogger.get('contained', 'ops', 'one');
 

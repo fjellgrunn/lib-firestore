@@ -1,5 +1,5 @@
 import { AllItemTypeArrays, Item, ItemEvent, RecursivePartial } from "@fjell/types";
-import { addKey } from "./KeyMaster";
+import { addKey } from "./KeyMaster.js";
 import * as Library from "@fjell/lib";
 import {
   AggregationDefinition,
@@ -9,10 +9,10 @@ import {
   OperationContext
 } from "@fjell/lib";
 
-import LibLogger from "./logger";
+import LibLogger from "./logger.js";
 import { DocumentSnapshot, Timestamp } from "@google-cloud/firestore";
-import { buildFirestoreReference, FirestoreReferenceDefinition } from "./processing/ReferenceBuilder";
-import { addAggsToItem } from "./processing/AggsAdapter";
+import { buildFirestoreReference, FirestoreReferenceDefinition } from "./processing/ReferenceBuilder.js";
+import { addAggsToItem } from "./processing/AggsAdapter.js";
 
 const logger = LibLogger.get('DocProcessor');
 

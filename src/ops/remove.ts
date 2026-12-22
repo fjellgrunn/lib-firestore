@@ -9,11 +9,11 @@ import {
 import { createRemoveWrapper, isValidItemKey } from "@fjell/core";
 import { validateKeys } from "@fjell/validation";
 
-import { Definition } from "../Definition";
-import LibLogger from "../logger";
+import { Definition } from "../Definition.js";
+import LibLogger from "../logger.js";
 import { Registry } from "@fjell/lib";
-import { getUpdateOperation } from "./update";
-import { transformFirestoreError } from "../errors/firestoreErrorHandler";
+import { getUpdateOperation } from "./update.js";
+import { transformFirestoreError } from "../errors/firestoreErrorHandler.js";
 
 const logger = LibLogger.get('ops', 'remove');
 

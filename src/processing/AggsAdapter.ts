@@ -15,7 +15,7 @@
 
 import { Item } from "@fjell/types";
 import { AggregationDefinition } from "@fjell/lib";
-import LibLogger from "../logger";
+import LibLogger from "../logger.js";
 
 const logger = LibLogger.get('firestore', 'processing', 'AggsAdapter');
 

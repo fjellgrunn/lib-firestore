@@ -6,10 +6,10 @@ import {
 } from "@fjell/types";
 import { createOneWrapper } from "@fjell/core";
 
-import { Definition } from "../Definition";
-import LibLogger from "../logger";
+import { Definition } from "../Definition.js";
+import LibLogger from "../logger.js";
 import { Registry } from "@fjell/lib";
-import { getAllOperation } from "./all";
+import { getAllOperation } from "./all.js";
 
 const logger = LibLogger.get('ops', 'one');
 

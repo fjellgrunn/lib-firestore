@@ -1,2 +1,2 @@
-export { FirestoreReferenceDefinition, buildFirestoreReference, stripReferenceItems } from './ReferenceBuilder';
+export { FirestoreReferenceDefinition, buildFirestoreReference, stripReferenceItems } from './ReferenceBuilder.js';
 

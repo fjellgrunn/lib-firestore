@@ -1,10 +1,10 @@
-import { createDefinition } from '../Definition';
-import { FirestoreLibrary as AbstractFirestoreLibrary } from '../FirestoreLibrary';
+import { createDefinition } from '../Definition.js';
+import { FirestoreLibrary as AbstractFirestoreLibrary } from '../FirestoreLibrary.js';
 import { Item, ItemTypeArray } from '@fjell/types';
 import { Contained, Operations, Registry } from '@fjell/lib';
-import { createOperations } from './Operations';
+import { createOperations } from './Operations.js';
 
-import LibLogger from '../logger';
+import LibLogger from '../logger.js';
 
 const logger = LibLogger.get('contained', 'FirestoreLibrary');
 

@@ -1,10 +1,10 @@
 import { Coordinate, Item } from "@fjell/types";
 import * as Library from "@fjell/lib";
 import { Registry } from "@fjell/lib";
-import { Options } from "./Options";
+import { Options } from "./Options.js";
 import { InstanceFactory as BaseInstanceFactory, RegistryHub } from "@fjell/registry";
-import { createFirestoreLibraryFromComponents, FirestoreLibrary } from "./FirestoreLibrary";
-import LibLogger from "./logger";
+import { createFirestoreLibraryFromComponents, FirestoreLibrary } from "./FirestoreLibrary.js";
+import LibLogger from "./logger.js";
 
 const logger = LibLogger.get("FirestoreLibraryFactory");
 

@@ -19,7 +19,7 @@ import {
   Query
 } from '@google-cloud/firestore';
 
-import LibLogger from './logger';
+import LibLogger from './logger.js';
 
 const logger = LibLogger.get('QueryBuilder');
 

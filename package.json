@@ -1,6 +1,6 @@
 {
   "name": "@fjell/lib-firestore",
-  "version": "4.4.83",
+  "version": "5.0.0-rc.0",
   "type": "module",
   "keywords": [
     "library",
@@ -12,7 +12,7 @@
   "license": "Apache-2.0",
   "description": "Firestore Library for Fjell",
   "engines": {
-    "node": ">=21"
+    "node": ">=22"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -46,13 +46,13 @@
     "deepmerge": "^4.3.1"
   },
   "peerDependencies": {
-    "@google-cloud/firestore": "^8.0.0"
+    "@google-cloud/firestore": "^9.4.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.5",
     "@eslint/js": "^9.39.4",
     "@fjell/common-config": "^1.1.41",
-    "@google-cloud/firestore": "^8.6.0",
+    "@google-cloud/firestore": "9.4.1",
     "@swc/core": "^1.15.43",
     "@tsconfig/recommended": "^1.0.13",
     "@types/node": "^24.13.3",

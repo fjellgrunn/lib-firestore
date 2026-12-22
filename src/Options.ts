@@ -1,7 +1,7 @@
 import { ComKey, Item, LocKeyArray, PriKey } from '@fjell/types';
 import * as Library from '@fjell/lib';
-import LibLogger from './logger';
-import { FirestoreReferenceDefinition } from './processing/ReferenceBuilder';
+import LibLogger from './logger.js';
+import { FirestoreReferenceDefinition } from './processing/ReferenceBuilder.js';
 
 const logger = LibLogger.get('Options');
 

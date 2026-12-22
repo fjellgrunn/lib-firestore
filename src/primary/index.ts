@@ -1,1 +1,1 @@
-export * from './FirestoreLibrary';
+export * from './FirestoreLibrary.js';

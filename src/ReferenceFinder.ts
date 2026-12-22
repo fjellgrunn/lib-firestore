@@ -2,7 +2,7 @@
 import { ComKey, LocKey, LocKeyArray, PriKey } from "@fjell/types";
 import { generateKeyArray, isPriKey } from "@fjell/core";
 
-import LibLogger from "./logger";
+import LibLogger from "./logger.js";
 import { DocumentReference } from "@google-cloud/firestore";
 
 const logger = LibLogger.get('ReferenceFinder');

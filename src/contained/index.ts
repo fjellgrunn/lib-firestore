@@ -1,2 +1,2 @@
-export * from './FirestoreLibrary';
-export * from './Operations';
+export * from './FirestoreLibrary.js';
+export * from './Operations.js';
