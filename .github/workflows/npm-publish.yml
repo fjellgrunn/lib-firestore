@@ -1,4 +1,4 @@
-# Stable release only; the empty pin prevents publication until separately reviewed.
+# Stable release only; publication requires a separately reviewed pinned archive.
 name: Node.js Package
 on:
   release:

@@ -11,6 +11,36 @@ permissions:
   statuses: write
 
 jobs:
+  reproduce-stable-archive:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      - run: npm install --global npm@11.21.3 --ignore-scripts
+      - run: npm ci
+      - name: Reproduce pinned stable archive
+        shell: bash
+        run: |
+          umask 022
+          npm run clean
+          npm run build
+          npm test
+          npm audit --audit-level=high
+          npm run prepublishOnly --if-present
+          node .github/scripts/check-stable-release.mjs
+          digest=$(node -p 'require("./.github/stable-artifact.json")[require("./package.json").version] || ""')
+          [[ "$digest" =~ ^[a-f0-9]{128}$ ]]
+          mkdir "$RUNNER_TEMP/reviewed-package"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/reviewed-package"
+          set -- "$RUNNER_TEMP/reviewed-package"/*.tgz
+          [[ $# == 1 && -f "$1" ]]
+          printf '%s  %s\n' "$digest" "$1" | sha512sum --check --strict
   test:
     runs-on: ubuntu-latest
     steps:
