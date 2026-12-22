@@ -7,6 +7,16 @@ describe('transformFirestoreError', () => {
   const key = { pk: 'user123', kt: 'user' };
 
   describe('Already exists errors', () => {
+    it('retains zero key context for a numeric duplicate', () => {
+      const result = transformFirestoreError({ code: 6 }, itemType, { pk: 0, kt: 'user' }) as DuplicateError;
+      expect(result).toBeInstanceOf(DuplicateError);
+      expect(result.errorInfo.context.key?.primary).toBe(0);
+    });
+    it('transforms numeric gRPC ALREADY_EXISTS without mapping other numeric codes', () => {
+      expect(transformFirestoreError({ code: 6 }, itemType, key)).toBeInstanceOf(DuplicateError);
+      const other = { code: 7 };
+      expect(transformFirestoreError(other, itemType, key)).toBe(other);
+    });
     it('should transform already-exists error', () => {
       const error = {
         code: 'already-exists',

@@ -3,6 +3,7 @@ import { createOperations } from '../Operations.js';
 import LibLogger from '../logger.js';
 import { Item } from '@fjell/types';
 import { Operations, Primary, Registry } from '@fjell/lib';
+import { decorateOwnedCreate } from '../errors/decorateOwnedCreate.js';
 
 const logger = LibLogger.get('primary', 'FirestoreLibrary');
 
@@ -36,7 +37,7 @@ export const createFirestoreLibrary = <
 
   return {
     coordinate: definition.coordinate,
-    operations: Primary.wrapOperations(operations as any, definition.options as Primary.Options<V, S>, definition.coordinate as any, registry),
+    operations: decorateOwnedCreate(Primary.wrapOperations(operations as any, definition.options as Primary.Options<V, S>, definition.coordinate as any, registry), true),
     options: definition.options,
     firestore,
     registry

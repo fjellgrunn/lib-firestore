@@ -26,6 +26,7 @@ import { CollectionReference } from "@google-cloud/firestore";
 import { stripReferenceItems } from "../processing/ReferenceBuilder.js";
 import { removeAggsFromItem } from "../processing/AggsAdapter.js";
 import { transformFirestoreError } from "../errors/firestoreErrorHandler.js";
+import { markCreateConflict } from "../errors/createInvocation.js";
 
 const logger = LibLogger.get('ops', 'create');
 
@@ -118,8 +119,17 @@ export const getCreateOperation = <
           logger.default('🔥 [LIB-FIRESTORE] Aggs structure removed', { itemToInsert });
         }
 
-        logger.default('🔥 [LIB-FIRESTORE] Setting Item in Firestore', { itemToInsert });
-        await docRef.set(itemToInsert);
+        logger.default('🔥 [LIB-FIRESTORE] Creating Item in Firestore', { itemToInsert });
+        try {
+          await docRef.create(itemToInsert);
+        } catch (error: any) {
+          if (error?.code === 6 || error?.code === 'already-exists') {
+            const duplicate = transformFirestoreError(error, kta[0], options?.key);
+            markCreateConflict(duplicate);
+            throw duplicate;
+          }
+          throw error;
+        }
         logger.default('🔥 [LIB-FIRESTORE] Getting Item from Firestore', { docRef: docRef.path });
         const doc = await docRef.get();
         if (!doc.exists) {
@@ -148,7 +158,7 @@ export const getCreateOperation = <
         return resultItem as V;
       } catch (error: any) {
         // Transform Firestore errors
-        throw transformFirestoreError(error, kta[0]);
+        throw transformFirestoreError(error, kta[0], options?.key);
       }
     }
   );

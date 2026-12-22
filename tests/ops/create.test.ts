@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { findInvocationConflict, withCreateInvocation } from '../../src/errors/createInvocation.js';
 
 // Mock logger
 const mockLogger = { default: vi.fn(), debug: vi.fn(), error: vi.fn() };
@@ -10,12 +11,12 @@ vi.mock('../../src/logger', () => ({
 // Mock getReference to return a mock CollectionReference
 const mockCollectionRef = {
   doc: vi.fn((id) => {
-    const set = vi.fn();
+    const create = vi.fn();
     const get = vi.fn();
     // Save for assertions if needed
     // @ts-ignore
-    mockCollectionRef._lastDocRef = { set, get, path: `mock/doc/path/${id}` };
-    return { set, get, path: `mock/doc/path/${id}` };
+    mockCollectionRef._lastDocRef = { create, get, path: `mock/doc/path/${id}` };
+    return { create, get, path: `mock/doc/path/${id}` };
   }),
   _lastDocRef: null, // for test assertions if needed
 };
@@ -100,11 +101,41 @@ describe('getCreateOperation', () => {
     mockCollectionRef.doc.mockReset();
   });
 
+  it.each([6, 'already-exists'])('marks only an atomic write conflict (%s) in the active scope', async (code) => {
+    mockCollectionRef.doc.mockImplementationOnce((id) => ({
+      create: vi.fn().mockRejectedValue({ code }),
+      get: vi.fn(),
+      path: `mock/doc/path/${id}`,
+    }));
+    const create = getCreateOperation(firestore, definition, registry);
+    await withCreateInvocation(async () => {
+      let thrown: unknown;
+      try { await create(item); } catch (error) { thrown = error; }
+      const { DuplicateError } = await import('@fjell/core');
+      expect(findInvocationConflict(thrown, () => false)).toBeInstanceOf(DuplicateError);
+    });
+  });
+
+  it('does not mark an already-exists error from a later read as an atomic conflict', async () => {
+    mockCollectionRef.doc.mockImplementationOnce((id) => ({
+      create: vi.fn().mockResolvedValue(undefined),
+      get: vi.fn().mockRejectedValue({ code: 6 }),
+      path: `mock/doc/path/${id}`,
+    }));
+    const create = getCreateOperation(firestore, definition, registry);
+    await withCreateInvocation(async () => {
+      let thrown: unknown;
+      try { await create(item); } catch (error) { thrown = error; }
+      expect(thrown).toBeDefined();
+      expect(findInvocationConflict(thrown, () => false)).toBeUndefined();
+    });
+  });
+
   it('creates a document with a generated key when no key is provided', async () => {
     let lastDocRef;
     mockCollectionRef.doc.mockImplementationOnce((id) => {
       lastDocRef = {
-        set: vi.fn(() => void 0),
+        create: vi.fn(() => void 0),
         get: vi.fn(() => ({ exists: true, data: () => ({ events: { created: true }, foo: 'bar' }), id })),
         path: `mock/doc/path/${id}`,
       };
@@ -115,7 +146,7 @@ describe('getCreateOperation', () => {
     expect(mockGetReference).toHaveBeenCalledWith([], ['testCollection'], firestore);
     expect(mockCollectionRef.doc).toHaveBeenCalledWith('00000000-0000-0000-0000-000000000000');
     expect(mockCreateEvents).toHaveBeenCalledWith(item);
-    expect(lastDocRef!.set).toHaveBeenCalledWith(expect.objectContaining({ foo: 'bar', events: { created: true } }));
+    expect(lastDocRef!.create).toHaveBeenCalledWith(expect.objectContaining({ foo: 'bar', events: { created: true } }));
     expect(lastDocRef!.get).toHaveBeenCalled();
     expect(mockProcessDoc).toHaveBeenCalledWith(expect.anything(), ['TYPEA', 'LOC1'], [], [], expect.anything());
     expect(mockValidateKeys).toHaveBeenCalledWith(expect.objectContaining({ processed: true }), ['TYPEA', 'LOC1']);
@@ -134,7 +165,7 @@ describe('getCreateOperation', () => {
     let lastDocRef;
     mockCollectionRef.doc.mockImplementationOnce((id) => {
       lastDocRef = {
-        set: vi.fn(() => void 0),
+        create: vi.fn(() => void 0),
         get: vi.fn(() => ({ exists: true, data: () => ({ events: { created: true }, foo: 'qux' }), id: 'com-id' })),
         path: `mock/doc/path/${id}`,
       };
@@ -147,7 +178,7 @@ describe('getCreateOperation', () => {
     expect(mockGetReference).toHaveBeenCalledWith([{ kt: 'LOC1', lk: 'loc1' }], ['testCollection'], firestore);
     expect(mockCollectionRef.doc).toHaveBeenCalledWith('com-id');
     expect(result).toEqual(expect.objectContaining({ foo: 'qux', events: { created: true }, processed: true, validated: true }));
-    expect(lastDocRef!.set).toHaveBeenCalled();
+    expect(lastDocRef!.create).toHaveBeenCalled();
     expect(lastDocRef!.get).toHaveBeenCalled();
   });
 
@@ -155,7 +186,7 @@ describe('getCreateOperation', () => {
     let lastDocRef;
     mockCollectionRef.doc.mockImplementationOnce((id) => {
       lastDocRef = {
-        set: vi.fn(() => void 0),
+        create: vi.fn(() => void 0),
         get: vi.fn(() => ({ exists: true, data: () => ({ events: { created: true }, foo: 'baz' }), id })),
         path: `mock/doc/path/${id}`,
       };
@@ -167,7 +198,7 @@ describe('getCreateOperation', () => {
     expect(mockGetReference).toHaveBeenCalledWith([{ kt: 'LOC1', lk: 'loc2' }], ['testCollection'], firestore);
     expect(mockCollectionRef.doc).toHaveBeenCalledWith('00000000-0000-0000-0000-000000000000');
     expect(result).toEqual(expect.objectContaining({ foo: 'baz', events: { created: true }, processed: true, validated: true }));
-    expect(lastDocRef!.set).toHaveBeenCalled();
+    expect(lastDocRef!.create).toHaveBeenCalled();
     expect(lastDocRef!.get).toHaveBeenCalled();
   });
 
@@ -175,7 +206,7 @@ describe('getCreateOperation', () => {
     let lastDocRef;
     mockCollectionRef.doc.mockImplementationOnce((id) => {
       lastDocRef = {
-        set: vi.fn(() => void 0),
+        create: vi.fn(() => void 0),
         get: vi.fn(() => ({ exists: false })),
         path: `mock/doc/path/${id}`,
       };
@@ -183,7 +214,7 @@ describe('getCreateOperation', () => {
     });
     const create = getCreateOperation(firestore, definition, registry);
     await expect(create(item)).rejects.toThrow('Item not saved');
-    expect(lastDocRef!.set).toHaveBeenCalled();
+    expect(lastDocRef!.create).toHaveBeenCalled();
     expect(lastDocRef!.get).toHaveBeenCalled();
   });
 
@@ -196,7 +227,7 @@ describe('getCreateOperation', () => {
     let lastDocRef;
     mockCollectionRef.doc.mockImplementationOnce((id) => {
       lastDocRef = {
-        set: vi.fn(() => void 0),
+        create: vi.fn(() => void 0),
         get: vi.fn(() => ({ exists: true, data: () => ({ foo: 'bar' }), id })),
         path: `mock/doc/path/${id}`,
       };
