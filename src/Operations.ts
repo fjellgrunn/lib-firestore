@@ -2,16 +2,16 @@
 import { FindOperationResult, Item } from "@fjell/types";
 
 import * as Library from "@fjell/lib";
-import { Definition } from "./Definition";
-import LibLogger from "./logger";
-import { getAllOperation } from "./ops/all";
-import { getCreateOperation } from "./ops/create";
-import { getFindOperation } from "./ops/find";
-import { getGetOperation } from "./ops/get";
-import { getOneOperation } from "./ops/one";
-import { getRemoveOperations } from "./ops/remove";
-import { getUpdateOperation } from "./ops/update";
-import { getUpsertOperation } from "./ops/upsert";
+import { Definition } from "./Definition.js";
+import LibLogger from "./logger.js";
+import { getAllOperation } from "./ops/all.js";
+import { getCreateOperation } from "./ops/create.js";
+import { getFindOperation } from "./ops/find.js";
+import { getGetOperation } from "./ops/get.js";
+import { getOneOperation } from "./ops/one.js";
+import { getRemoveOperations } from "./ops/remove.js";
+import { getUpdateOperation } from "./ops/update.js";
+import { getUpsertOperation } from "./ops/upsert.js";
 
 const logger = LibLogger.get('Operations');
 

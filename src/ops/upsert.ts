@@ -1,5 +1,5 @@
-import { Definition } from "../Definition";
-import LibLogger from "../logger";
+import { Definition } from "../Definition.js";
+import LibLogger from "../logger.js";
 import {
   ComKey,
   Item,

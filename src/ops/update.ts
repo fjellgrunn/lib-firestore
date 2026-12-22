@@ -9,18 +9,18 @@ import {
 import { createUpdateWrapper, isValidItemKey } from "@fjell/core";
 import { validateKeys } from "@fjell/validation";
 
-import { Definition } from "../Definition";
-import { processDoc } from "../DocProcessor";
-import { updateEvents } from "../EventCoordinator";
-import { removeKey } from "../KeyMaster";
-import { getReference } from "../ReferenceFinder";
-import LibLogger from "../logger";
+import { Definition } from "../Definition.js";
+import { processDoc } from "../DocProcessor.js";
+import { updateEvents } from "../EventCoordinator.js";
+import { removeKey } from "../KeyMaster.js";
+import { getReference } from "../ReferenceFinder.js";
+import LibLogger from "../logger.js";
 import * as Library from "@fjell/lib";
 import { DocumentReference } from "@google-cloud/firestore";
-import { stripReferenceItems } from "../processing/ReferenceBuilder";
-import { removeAggsFromItem } from "../processing/AggsAdapter";
+import { stripReferenceItems } from "../processing/ReferenceBuilder.js";
+import { removeAggsFromItem } from "../processing/AggsAdapter.js";
 import { NotFoundError } from "@fjell/core";
-import { transformFirestoreError } from "../errors/firestoreErrorHandler";
+import { transformFirestoreError } from "../errors/firestoreErrorHandler.js";
 
 const logger = LibLogger.get('ops', 'update');
 

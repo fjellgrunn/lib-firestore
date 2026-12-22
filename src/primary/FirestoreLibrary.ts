@@ -1,6 +1,6 @@
-import { createDefinition } from '../Definition';
-import { createOperations } from '../Operations';
-import LibLogger from '../logger';
+import { createDefinition } from '../Definition.js';
+import { createOperations } from '../Operations.js';
+import LibLogger from '../logger.js';
 import { Item } from '@fjell/types';
 import { Operations, Primary, Registry } from '@fjell/lib';
 

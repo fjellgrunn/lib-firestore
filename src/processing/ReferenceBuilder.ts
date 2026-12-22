@@ -1,6 +1,6 @@
 import { ComKey, Item, PriKey } from "@fjell/types";
 import type { OperationContext, ReferenceDefinition, Registry } from "@fjell/lib";
-import logger from "../logger";
+import logger from "../logger.js";
 
 // Type alias for the Reference structure with flattened item properties
 type ItemReference = {

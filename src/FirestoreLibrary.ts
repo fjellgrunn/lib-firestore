@@ -1,11 +1,11 @@
 /* eslint-disable indent */
-import LibLogger from './logger';
+import LibLogger from './logger.js';
 import { Coordinate, Item, ItemTypeArray } from '@fjell/types';
 import * as Library from '@fjell/lib';
 import { Registry } from '@fjell/lib';
-import { Options } from './Options';
-import { createDefinition } from './Definition';
-import { createOperations } from './Operations';
+import { Options } from './Options.js';
+import { createDefinition } from './Definition.js';
+import { createOperations } from './Operations.js';
 
 const logger = LibLogger.get('FirestoreLibrary');
 

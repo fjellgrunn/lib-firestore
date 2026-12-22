@@ -1,5 +1,5 @@
 /* eslint-disable indent */
-import { buildQueryWithoutPagination } from "../QueryBuilder";
+import { buildQueryWithoutPagination } from "../QueryBuilder.js";
 import { Query } from "@google-cloud/firestore";
 
 import { AllMethod, AllOperationResult, AllOptions, Item, ItemQuery, LocKeyArray } from "@fjell/types";
@@ -7,12 +7,12 @@ import { createAllWrapper } from "@fjell/core";
 import { validateKeys } from "@fjell/validation";
 import { CollectionReference } from "@google-cloud/firestore";
 
-import { Definition } from "../Definition";
-import { processDoc } from "../DocProcessor";
-import { getReference } from "../ReferenceFinder";
-import LibLogger from "../logger";
+import { Definition } from "../Definition.js";
+import { processDoc } from "../DocProcessor.js";
+import { getReference } from "../ReferenceFinder.js";
+import LibLogger from "../logger.js";
 import { Registry } from "@fjell/lib";
-import { transformFirestoreError } from "../errors/firestoreErrorHandler";
+import { transformFirestoreError } from "../errors/firestoreErrorHandler.js";
 
 const logger = LibLogger.get('ops', 'all');
 

@@ -16,16 +16,16 @@ import {
 } from "@fjell/core";
 import { validateKeys } from "@fjell/validation";
 
-import { Definition } from "../Definition";
-import { processDoc } from "../DocProcessor";
-import { createEvents } from "../EventCoordinator";
-import LibLogger from "../logger";
-import { getReference } from "../ReferenceFinder";
+import { Definition } from "../Definition.js";
+import { processDoc } from "../DocProcessor.js";
+import { createEvents } from "../EventCoordinator.js";
+import LibLogger from "../logger.js";
+import { getReference } from "../ReferenceFinder.js";
 import { Registry } from "@fjell/lib";
 import { CollectionReference } from "@google-cloud/firestore";
-import { stripReferenceItems } from "../processing/ReferenceBuilder";
-import { removeAggsFromItem } from "../processing/AggsAdapter";
-import { transformFirestoreError } from "../errors/firestoreErrorHandler";
+import { stripReferenceItems } from "../processing/ReferenceBuilder.js";
+import { removeAggsFromItem } from "../processing/AggsAdapter.js";
+import { transformFirestoreError } from "../errors/firestoreErrorHandler.js";
 
 const logger = LibLogger.get('ops', 'create');
 

@@ -7,10 +7,10 @@ import {
 } from "@fjell/types";
 import { createFindWrapper } from "@fjell/core";
 
-import { Definition } from "../Definition";
-import LibLogger from "../logger";
+import { Definition } from "../Definition.js";
+import LibLogger from "../logger.js";
 import { Operations, Registry } from "@fjell/lib";
-import { transformFirestoreError } from "../errors/firestoreErrorHandler";
+import { transformFirestoreError } from "../errors/firestoreErrorHandler.js";
 
 const logger = LibLogger.get('ops', 'find');
 

@@ -9,11 +9,11 @@ import { createGetWrapper, isComKey, isValidItemKey, NotFoundError } from "@fjel
 import { validateKeys } from "@fjell/validation";
 import { type Registry } from "@fjell/lib";
 import { DocumentReference, FieldPath } from "@google-cloud/firestore";
-import { Definition } from "../Definition";
-import { processDoc } from "../DocProcessor";
-import { getReference } from "../ReferenceFinder";
-import LibLogger from "../logger";
-import { transformFirestoreError } from "../errors/firestoreErrorHandler";
+import { Definition } from "../Definition.js";
+import { processDoc } from "../DocProcessor.js";
+import { getReference } from "../ReferenceFinder.js";
+import LibLogger from "../logger.js";
+import { transformFirestoreError } from "../errors/firestoreErrorHandler.js";
 
 const logger = LibLogger.get('ops', 'get');
 
