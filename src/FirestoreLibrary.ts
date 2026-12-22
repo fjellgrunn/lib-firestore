@@ -6,6 +6,7 @@ import { Registry } from '@fjell/lib';
 import { Options } from './Options.js';
 import { createDefinition } from './Definition.js';
 import { createOperations } from './Operations.js';
+import { decorateOwnedCreate } from './errors/decorateOwnedCreate.js';
 
 const logger = LibLogger.get('FirestoreLibrary');
 
@@ -91,7 +92,7 @@ export const createFirestoreLibrary = <
     registry!,
     definition.coordinate,
     firestore,
-    operations,
+    decorateOwnedCreate(operations, true),
     definition.options
   );
 };
