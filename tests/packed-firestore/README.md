@@ -1,6 +1,6 @@
 # Packed Firestore emulator regression
 
-Run separately on Node 22 and 24, with `node` and `npm` for that runtime on PATH. Install this checkout's locked dependencies first. Supply a compatible Java executable and the official Firestore emulator JAR whose SHA-256 is `05fc86a1b77fd2c2cb145b54a23755a48fdd990699aff2916b8d560bff55867a`; verify the Java distribution separately. The runner rejects a different emulator digest. It needs npm registry access.
+Run separately on Node 22 and 24, with `node` and `npm` for that runtime on PATH. Install this checkout's locked dependencies first. Supply Java 25 or later and the official Firestore emulator v1.23.0 JAR whose SHA-256 is `05fc86a1b77fd2c2cb145b54a23755a48fdd990699aff2916b8d560bff55867a`; verify the Java distribution separately. Java 21 cannot run this emulator version because it requires class file version 69. The runner rejects a different emulator digest. It needs npm registry access.
 
 ```sh
 FIRESTORE_EMULATOR_JAR=/absolute/path/firestore.jar \
