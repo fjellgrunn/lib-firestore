@@ -22,6 +22,19 @@ describe('adapter-owned create boundary (draft)', () => {
     await expect(operations.create()).rejects.toMatchObject({ cause: hook });
   });
 
+  it('preserves an error returned by a caller handler that wraps the current conflict', async () => {
+    const conflict = new Error('duplicate');
+    const handlerError = new Error('caller handler', { cause: conflict });
+    const operations = decorateOwnedCreate({
+      create: async () => {
+        markCreateConflict(conflict);
+        // Model a caller onError handler wrapping the current invocation's error.
+        throw handlerError;
+      },
+    });
+    await expect(operations.create()).rejects.toBe(handlerError);
+  });
+
   it('leaves caller-supplied generic operations untouched', () => {
     const operations = { create: async () => 1 } as any;
     const library = createFirestoreLibraryFromComponents({} as any, {} as any, {} as any, operations, {} as any);

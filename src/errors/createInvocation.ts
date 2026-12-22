@@ -21,12 +21,12 @@ export function findInvocationConflict(
   const visited = new Set<object>();
   let current: unknown = error;
   while (current !== null && typeof current === 'object') {
-    if (visited.has(current) || isBoundary(current)) return void 0;
+    if (visited.has(current)) return void 0;
     visited.add(current);
-    if (current instanceof Error && marked.has(current)) return current;
-    // User-provided errors can expose a throwing cause getter or proxy trap.
-    // Failure to inspect a chain must not replace the original public error.
+    // Both instanceof and cause access can trigger hostile proxy traps.
     try {
+      if (isBoundary(current)) return void 0;
+      if (current instanceof Error && marked.has(current)) return current;
       current = (current as { cause?: unknown }).cause;
     } catch {
       return void 0;
