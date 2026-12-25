@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "lib-firestore",
+  "title": "Firestore",
+  "role": "lib-firestore",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/lib-firestore",
+    "channel": "npm",
+    "version": "5.0.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.",
+    "skip": "A local representation test needs no hosted Firestore project.",
+    "boundary": "An emulator can exercise data operations. Production IAM, indexes, composite query costs and service contention still need separate verification."
+  },
+  "integration": {
+    "surface": [
+      "createCoordinate",
+      "stripReferenceItems"
+    ],
+    "approach": "Keep the reference key when preparing the persisted form and avoid storing a resolved display record by accident. Test this transformation separately from document creation. Only an emulator write exercises the backend create precondition.",
+    "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."
+  },
+  "exercise": {
+    "task": "Use an emulator and an empty namespace. Create a root record and a child, then read both. Keep the child's complete key and observed document version.",
+    "accept": "A second client can read the committed values and the child remains associated with its original owner.",
+    "reject": "Race creates with different payloads and then replay an obsolete change. Check that the loser cannot overwrite the winner. State which condition the adapter actually enforces.",
+    "report": "Return the emulator version, precondition used, winner readback and any missing live-service evidence."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/lib-firestore",
+    "revision": "77f279f8e574a36af02852fab3192cb6e4354905",
+    "referenceVersion": "5.0.0",
+    "path": "tests/ops/create.test.ts",
+    "sha256": "3ebbc886333068b1e82bd7bfb3b20c98f95c4e1b34732d09182cf4db65bb02a6",
+    "url": "https://github.com/fjellgrunn/lib-firestore/blob/77f279f8e574a36af02852fab3192cb6e4354905/tests/ops/create.test.ts",
+    "requirements": "Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output. Keep cloud credentials out of the test. Use a disposable emulator and test namespace for any actual write.",
+    "sourceCommands": [
+      "npm ci",
+      "npx --no-install vitest run tests/ops/create.test.ts"
+    ]
+  },
+  "related": [
+    "lib",
+    "registry",
+    "bridge"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
