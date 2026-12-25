@@ -6,6 +6,18 @@
 
 > Map an Item to a document. Race two creates for the same key and check that the surviving document is complete and belongs to its parent.
 
+## Which part of a populated reference belongs in a document?
+
+**[@fjell/lib-firestore@5.0.0](https://github.com/fjellgrunn/lib-firestore/tree/77f279f8e574a36af02852fab3192cb6e4354905) · Node.js 22 + 24**
+
+The stored reference keeps player 0. The view keeps Mira’s name.
+
+[Run the example](guide/usage.md) · [View source](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/lib-firestore.mts) · [Agent playbook](guide/playbooks.md) · [When to use it](guide/index.md)
+
+The program runs the projection locally. It never opens a Firestore connection and cannot show transaction, permission or index behavior.
+
+> The project notes below span earlier releases. Use the pinned example for a clean install.
+
 Firestore integration for the Fjell ecosystem providing NoSQL database implementations for Google Cloud Firestore.
 
 ## New Architecture (v4.4.12+)
