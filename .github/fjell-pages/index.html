@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3636">
+<meta name="description" content="Provides Firestore-backed operations for primary and contained Items.">
+<meta property="og:title" content="Fjell Firestore">
+<meta property="og:image" content="https://fjellgrunn.github.io/lib-firestore/lib-firestore.webp">
+<meta property="og:image:alt" content="An open drawer of index cards in a wooden catalog">
+<title>Firestore · Fjell</title>
+<link rel="canonical" href="https://getfjell.com/lib-firestore.html">
+<link rel="icon" href="fjell.svg">
+<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
+<link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
+<script src="diagrams.js?v=4cfbca39f902c904" defer></script>
+<script src="editions.js?v=ff63c9750a55a56b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Guide"><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/lib-firestore.html">Full guide</a><a class="mid" href="https://getfjell.com/components.html">Libraries</a><a href="https://github.com/fjellgrunn/lib-firestore">GitHub <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></nav>
+<main id="main">
+<header><div><div class="ey">Storage / @fjell/lib-firestore · 5.0.0</div>
+<h1>Firestore</h1><p>Provides Firestore-backed operations for primary and contained Items.</p>
+<div class="links"><a class="primary" href="#setup">Get started ↓</a><a href="#diagram">How it works ↓</a></div>
+</div>
+<figure class="cover"><img class="print" src="lib-firestore.webp" width="758" height="502" alt="An open drawer of index cards in a wooden catalog" fetchpriority="high"><figcaption><b>FIG. 08</b> Document storage</figcaption></figure>
+</header>
+<section class="operation-chart" id="diagram" data-flow="lib-firestore" aria-labelledby="flow-title-lib-firestore">
+<div class="flow-head"><span>Compare outcomes</span><a href="https://getfjell.com/diagrams.html#flow-lib-firestore">All diagrams →</a></div>
+<h2 id="flow-title-lib-firestore">What happens when two creates race?</h2>
+<div class="case-switch" role="group" aria-label="Compare outcomes for document storage" hidden><button type="button" data-show="same-document" aria-controls="lib-firestore-same-document">Same document</button><button type="button" data-show="different-owners" aria-controls="lib-firestore-different-owners">Different owners</button></div>
+<div class="scenes" aria-live="polite" aria-atomic="true"><figure class="case" data-scenario="same-document" id="lib-firestore-same-document">
+
+<div class="drawing diamond"><div class="station pos-1 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14a6 6 0 1 0-4-4l-8 8v4h5v-3h3v-2zM16 8h.1"/></svg><span><strong>Document</strong><small>one full path</small></span></div><div class="station pos-2 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 16h5"/></svg><span><strong>Writer A</strong><small>wins create</small></span></div><div class="station pos-3 warn"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8zM9 9l6 6M9 15l6-6"/></svg><span><strong>Writer B</strong><small>already exists</small></span></div><div class="station pos-4 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a9 4 0 1 0 18 0A9 4 0 0 0 3 6ZM3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0"/></svg><span><strong>Result</strong><small>A survives</small></span></div><div aria-hidden="true" class="wire wire-1"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50C55 50 45 24 100 24M0 50C55 50 45 76 100 76"/></svg><i class="tip high"></i><i class="tip low"></i></div><div aria-hidden="true" class="wire wire-2"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 24C49 24 51 50 100 50M0 76C49 76 51 50 100 50"/></svg><i class="tip mid"></i></div></div>
+<figcaption><b>Same document</b> Both clients request a create at the same document. In this ordering, A wins. The create precondition protects its document from B.</figcaption>
+</figure><figure class="case" data-scenario="different-owners" id="lib-firestore-different-owners">
+
+<div class="drawing pairs"><div class="station pos-1 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><span><strong>Account</strong><small>acct-7 / Nov</small></span></div><div class="station pos-2 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 16h5"/></svg><span><strong>Entry</strong><small>document 0</small></span></div><div class="station pos-3 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><span><strong>Account</strong><small>acct-8 / Nov</small></span></div><div class="station pos-4 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 16h5"/></svg><span><strong>Entry</strong><small>document 0</small></span></div><div aria-hidden="true" class="wire wire-1"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 24H100M0 76H100"/></svg><i class="tip high"></i><i class="tip low"></i></div></div>
+<figcaption><b>Different owners</b> Distinct parent paths give each account its own entry zero. Retain the complete document path when reading or deleting an entry.</figcaption>
+</figure></div>
+</section>
+<section class="spread">
+<div><div class="ey">In an application</div><h2>Address a document in context</h2><p>An account, statement and entry can occupy separate documents. A statement summary may also contain a few recent entries for display. Choose which document owns each field, then invalidate the summary after a write. A parent deletion leaves subcollections in place.</p></div>
+<div><div class="ey">For people and agents</div><h2>Test the result</h2><p>Use the emulator. Race two creates for the same key and confirm one winner. Check sibling paths and a second account with the same month. Keep external effects outside retryable transactions.</p>
+<div class="links"><a href="https://getfjell.com/agents.html">Playbooks →</a><a href="https://getfjell.com/studio/index.html">Open Studio →</a></div></div>
+</section>
+<section id="setup" class="setup band">
+<div class="ey">Set up a project</div><h2>Choose your language</h2>
+<p>The Node.js command pins a published release. The Python and Rust links point to specific source revisions. Review the <a href="https://getfjell.com/languages.html#row-lib-firestore">differences between editions</a>.</p>
+<div class="case-switch" role="group" aria-label="Choose an edition" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button><button type="button" value="python" aria-controls="edition-python">Python</button></div>
+<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="lib-firestore"><!--email_off-->npm install --save-exact @fjell/lib-firestore@5.0.0<!--/email_off--></code></pre>
+<p>Check your runtime and peer requirements in the <a href="https://github.com/fjellgrunn/lib-firestore#readme">TypeScript package guide <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a> and <a href="https://getfjell.com/v5-preview.html">Fjell 5 migration guide</a>.</p></div><div class="code-panel" data-variant="rust" id="edition-rust"><strong class="static-label">Rust</strong><pre><code data-cargo="lib-firestore">fjell-lib-firestore = { git = "https://github.com/fjellgrunn/rust-lib-firestore", rev = "a88a1b828226c6e729f90bbbef45ca0c00f1308a" }</code></pre>
+<p>Firestore REST with write preconditions. Add the dependency under <code>[dependencies]</code> in <code>Cargo.toml</code> with Rust 1.89+. Use <code>fjell_lib_firestore</code>.</p>
+<p><a href="https://github.com/fjellgrunn/rust-lib-firestore">Rust source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/rust-lib-firestore/blob/a88a1b828226c6e729f90bbbef45ca0c00f1308a/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div><div class="code-panel" data-variant="python" id="edition-python"><strong class="static-label">Python</strong><pre><code data-pip="lib-firestore"><!--email_off-->python -m pip install 'fjell-lib-firestore @ git+https://github.com/fjellgrunn/python-lib-firestore@4e9c825a0abc87eccd5b9368979a674735c71f24'<!--/email_off--></code></pre>
+<p>Firestore SDK and transactions. Install in an active Python 3.11+ virtual environment with Git. Import <code>fjell_lib_firestore</code>.</p>
+<p><a href="https://github.com/fjellgrunn/python-lib-firestore">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-lib-firestore/blob/4e9c825a0abc87eccd5b9368979a674735c71f24/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
+<section class="band"><div class="ey">Library map</div>
+<h2>What connects to Firestore?</h2>
+<a href="https://getfjell.com/architecture.html#part-lib-firestore">See all the connections →</a>
+<div class="near"><a href="https://getfjell.com/lib.html"><img class="print" src="lib.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Lib →</strong><span>Composes server-side operations with validators, lifecycle hooks, finders, actions and facets.</span></a><a href="https://getfjell.com/registry.html"><img class="print" src="registry.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Registry →</strong><span>Connects configured instances by coordinate so related operations can find the right library.</span></a><a href="https://getfjell.com/lib-sequelize.html"><img class="print" src="lib-sequelize.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Sequelize →</strong><span>Implements Fjell library operations using Sequelize models and associations.</span></a></div>
+</section>
+</main>
+<footer><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/diagrams.html">All diagrams</a><a href="https://getfjell.com/verification.html">Tested revisions</a></footer>
+</body></html>
