@@ -1,4 +1,10 @@
+[![Fjell Firestore · TypeScript. Document storage.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/lib-firestore.jpg)](https://getfjell.com/lib-firestore.html?language=typescript)
+
+[Field guide](https://getfjell.com/lib-firestore.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-lib-firestore) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-lib-firestore) · [For agents](https://getfjell.com/agents.html)
+
 # @fjell/lib-firestore
+
+> Map an Item to a document. Race two creates for the same key and check that the surviving document is complete and belongs to its parent.
 
 Firestore integration for the Fjell ecosystem providing NoSQL database implementations for Google Cloud Firestore.
 
