@@ -3,36 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c3636">
-<meta name="description" content="Provides Firestore-backed operations for primary and contained Items.">
-<meta property="og:title" content="Fjell Firestore">
+<meta name="theme-color" content="#103937">
+<meta name="description" content="Maps a record and its parent keys to a Firestore document. Configure the collection path, reference handling and write conditions for each Item type.">
+<meta property="og:title" content="@fjell/lib-firestore · Store Items in Firestore">
 <meta property="og:image" content="https://fjellgrunn.github.io/lib-firestore/lib-firestore.webp">
 <meta property="og:image:alt" content="An open drawer of index cards in a wooden catalog">
-<title>Firestore · Fjell</title>
+<title>@fjell/lib-firestore · Store Items in Firestore · Fjell</title>
 <link rel="canonical" href="https://getfjell.com/lib-firestore.html">
 <link rel="icon" href="fjell.svg">
-<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
+<link rel="stylesheet" href="library.css?v=9fe5e80d341156c5">
 <link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
-<script src="links.js?v=347bfc152258bef3" defer></script>
+<script src="links.js?v=37220277795cd688" defer></script>
 <script src="diagrams.js?v=73246821e0d92d3d" defer></script>
-<script src="editions.js?v=4dd3285d86f2de45" defer></script>
+<script src="editions.js?v=29bcd4b8e77cf7ee" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Guide"><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/lib-firestore.html">Full guide</a><a class="mid" href="https://getfjell.com/components.html">Libraries</a><a href="https://github.com/fjellgrunn/lib-firestore">GitHub <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></nav>
+<nav aria-label="Documentation">
+<a class="brand" href="https://getfjell.com/"><img alt="" width="36" height="36" src="fjell.svg">Fjell</a>
+<a class="optional" href="https://getfjell.com/getting-started.html">Get started</a>
+<a class="optional" href="https://getfjell.com/components.html">Libraries</a>
+<a href="https://getfjell.com/lib-firestore.html">Full guide</a>
+<a href="https://github.com/fjellgrunn/lib-firestore">GitHub</a>
+</nav>
 <main id="main">
-<header><div><div class="ey">Storage / @fjell/lib-firestore · 5.0.0</div>
-<h1>Firestore</h1><p>Provides Firestore-backed operations for primary and contained Items.</p>
-<div class="links"><a class="primary" href="#setup">Get started ↓</a><a href="#diagram">How it works ↓</a></div>
-</div>
-<figure class="cover"><img class="print" src="lib-firestore.webp" width="758" height="502" alt="An open drawer of index cards in a wooden catalog" fetchpriority="high"><figcaption><b>FIG. 08</b> Document storage</figcaption></figure>
+<div class="intro">
+<header>
+<div class="ey">Storage · 5.0.1</div>
+<h1>@fjell/lib-firestore</h1>
+<p class="lead">Maps a record and its parent keys to a Firestore document. Configure the collection path, reference handling and write conditions for each Item type.</p>
+<p>Choose an unambiguous path for each full key and keep the ID types consistent. Define whether each operation creates, replaces or merges a document. Deleting a parent requires a separate policy for subcollections.</p>
+<div class="actions"><a class="primary" href="#exercise">Run the example</a><a href="#diagram">View the diagram</a></div>
 </header>
+<section class="setup" id="setup" aria-labelledby="install-title">
+<h2 id="install-title">Installation</h2>
+<div class="case-switch" role="group" aria-label="Choose a language" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="python" aria-controls="edition-python">Python</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button></div>
+<div class="edition" id="edition-typescript"><h3 class="static-label">TypeScript</h3>
+<div class="release"><strong>@fjell/lib-firestore</strong><span><a href="https://www.npmjs.com/package/@fjell/lib-firestore/v/5.0.1">npm · 5.0.1</a></span></div>
+<pre class="wrap" tabindex="0" aria-label="TypeScript setup"><code>npm install --save-exact @fjell/lib-firestore@5.0.1 @google-cloud/firestore@9.4.1</code></pre>
+<p>Use Node.js 22.14+ or 24 with npm.</p>
+<h3>Public API</h3><div class="api"><code>createFirestoreLibrary</code><code>createCoordinate</code><code>stripReferenceItems</code></div>
+<p><a href="https://github.com/fjellgrunn/lib-firestore/tree/d5682915dbd83c51d81e24a223d95b38d6dca44d">Versioned source</a> · <a href="https://getfjell.com/lib-firestore.html?language=typescript#reference-check">TypeScript tests</a></p>
+</div>
+<div class="edition" id="edition-python"><h3 class="static-label">Python</h3>
+<div class="release"><strong>fjell-lib-firestore</strong><span>Source preview · 4e9c825a0</span></div>
+<pre class="wrap" tabindex="0" aria-label="Python setup"><code>python -m pip install &#x27;fjell-lib-firestore @ git+https://github.com/fjellgrunn/python-lib-firestore@4e9c825a0abc87eccd5b9368979a674735c71f24&#x27;</code></pre>
+<p>Use Python 3.11 or later with Git in a virtual environment.</p><p>Map keys to Firestore paths with the Python SDK. A conditional write checks the expected Item in a transaction that can be retried.</p>
+<h3>Public API</h3><div class="api"><code>Firestore</code></div>
+<p><a href="https://github.com/fjellgrunn/python-lib-firestore/tree/4e9c825a0abc87eccd5b9368979a674735c71f24">Versioned source</a> · <a href="https://getfjell.com/lib-firestore.html?language=python#reference-check">Python tests</a></p>
+</div>
+<div class="edition" id="edition-rust"><h3 class="static-label">Rust</h3>
+<div class="release"><strong>fjell-lib-firestore</strong><span>Source preview · a88a1b828</span></div>
+<pre class="wrap" tabindex="0" aria-label="Rust setup"><code>fjell-lib-firestore = { git = &quot;https://github.com/fjellgrunn/rust-lib-firestore&quot;, rev = &quot;a88a1b828226c6e729f90bbbef45ca0c00f1308a&quot; }</code></pre>
+<p>Add this entry to <code>[dependencies]</code> in Cargo.toml. Use Rust 1.89 or later and Git.</p><p>Read and write documents over Firestore REST. A conditional commit uses the document update time to reject a concurrent change.</p>
+<h3>Public API</h3><div class="api"><code>Firestore</code></div>
+<p><a href="https://github.com/fjellgrunn/rust-lib-firestore/tree/a88a1b828226c6e729f90bbbef45ca0c00f1308a">Versioned source</a> · <a href="https://getfjell.com/lib-firestore.html?language=rust#reference-check">Rust tests</a></p>
+</div>
+</section>
+</div>
+<section class="example" id="exercise" aria-labelledby="exercise-title">
+<div>
+<div class="ey">Node.js example</div>
+<h2 id="exercise-title">Store a reference without copying the related fields</h2>
+<p>The storage representation retains the key of the related Item. It omits populated fields from the projection. This transformation runs locally without a Firestore connection.</p>
+<p>In an empty directory, <a href="lib-firestore.mjs" download>save lib-firestore.mjs</a>. Run these commands with Node.js 22.14+ or 24.</p>
+<h3>Install and run</h3>
+<pre class="wrap" tabindex="0" aria-label="Install and run"><code>npm install --save-exact @fjell/lib-firestore@5.0.1 @google-cloud/firestore@9.4.1
+node lib-firestore.mjs</code></pre>
+<h3>Expected output</h3>
+<pre class="wrap output" tabindex="0" aria-label="Expected output"><code>0 false</code></pre>
+</div>
+<div>
+<div class="source-head"><code>lib-firestore.mjs</code><a href="lib-firestore.mjs" download>Download source</a></div>
+<pre class="wrap" tabindex="0" aria-label="Example program"><code>import { stripReferenceItems } from &quot;@fjell/lib-firestore&quot;;
+
+const merchant = { key: { kt: &quot;merchant&quot;, pk: 0 }, name: &quot;Example&quot; };
+const entry = { cents: 1250, refs: { merchant } };
+const stored = stripReferenceItems(entry);
+console.log(stored.refs.merchant.key.pk, &quot;name&quot; in stored.refs.merchant);
+</code></pre>
+</div>
+</section>
 <section class="operation-chart" id="diagram" data-flow="lib-firestore" aria-labelledby="flow-title-lib-firestore">
 <div class="flow-head"><span>Compare outcomes</span><a href="https://getfjell.com/diagrams.html#flow-lib-firestore">All diagrams →</a></div>
-<h2 id="flow-title-lib-firestore">What happens when two creates race?</h2>
+<h2 id="flow-title-lib-firestore">Concurrent document creation</h2>
 <div class="case-switch" role="group" aria-label="Compare outcomes for document storage" hidden><button type="button" data-show="same-document" aria-controls="lib-firestore-same-document">Same document</button><button type="button" data-show="different-owners" aria-controls="lib-firestore-different-owners">Different owners</button></div>
 <div class="scenes" aria-live="polite" aria-atomic="true"><figure class="case" data-scenario="same-document" id="lib-firestore-same-document">
 
@@ -44,50 +99,17 @@
 <figcaption><b>Different owners</b> Distinct parent paths give each account its own entry zero. Retain the complete document path when reading or deleting an entry.</figcaption>
 </figure></div>
 </section>
-<section class="spread">
-<div><div class="ey">In an application</div><h2>Address a document in context</h2><p>An account, statement and entry can occupy separate documents. A statement summary may also contain a few recent entries for display. Choose which document owns each field, then invalidate the summary after a write. A parent deletion leaves subcollections in place.</p></div>
-<div><div class="ey">For people and agents</div><h2>Test the result</h2><p>Use the emulator. Race two creates for the same key and confirm one winner. Check sibling paths and a second account with the same month. Keep external effects outside retryable transactions.</p>
-<div class="links"><a href="https://getfjell.com/agents.html">Playbooks →</a><a href="https://getfjell.com/studio/index.html">Open Studio →</a></div></div>
-</section>
-<section id="setup" class="setup band">
-<div class="ey">Set up a project</div><h2>Choose your language</h2>
-<p>The Node.js command pins a published release. The Python and Rust links point to specific source revisions. Review the <a href="https://getfjell.com/languages.html#row-lib-firestore">differences between editions</a>.</p>
-<div class="case-switch" role="group" aria-label="Choose an edition" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button><button type="button" value="python" aria-controls="edition-python">Python</button></div>
-<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="lib-firestore"><!--email_off-->npm install --save-exact @fjell/lib-firestore@5.0.0<!--/email_off--></code></pre>
-<p>Check your runtime and peer requirements in the <a href="https://github.com/fjellgrunn/lib-firestore#readme">TypeScript package guide <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> and <a href="https://getfjell.com/v5-preview.html">Fjell 5 migration guide</a>.</p></div><div class="code-panel" data-variant="rust" id="edition-rust"><strong class="static-label">Rust</strong><pre><code data-cargo="lib-firestore">fjell-lib-firestore = { git = "https://github.com/fjellgrunn/rust-lib-firestore", rev = "a88a1b828226c6e729f90bbbef45ca0c00f1308a" }</code></pre>
-<p>Firestore REST with write preconditions. Add the dependency under <code>[dependencies]</code> in <code>Cargo.toml</code> with Rust 1.89+. Use <code>fjell_lib_firestore</code>.</p>
-<p><a href="https://github.com/fjellgrunn/rust-lib-firestore">Rust source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/rust-lib-firestore/blob/a88a1b828226c6e729f90bbbef45ca0c00f1308a/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div><div class="code-panel" data-variant="python" id="edition-python"><strong class="static-label">Python</strong><pre><code data-pip="lib-firestore"><!--email_off-->python -m pip install 'fjell-lib-firestore @ git+https://github.com/fjellgrunn/python-lib-firestore@4e9c825a0abc87eccd5b9368979a674735c71f24'<!--/email_off--></code></pre>
-<p>Firestore SDK and transactions. Install in an active Python 3.11+ virtual environment with Git. Import <code>fjell_lib_firestore</code>.</p>
-<p><a href="https://github.com/fjellgrunn/python-lib-firestore">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-lib-firestore/blob/4e9c825a0abc87eccd5b9368979a674735c71f24/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
-<section class="band spread" id="exercise">
-<div><div class="ey">Node.js Lab / @fjell/lib-firestore</div>
-<h2>Which part of a populated reference belongs in a document?</h2><p>The roster view has Mira’s name and player key. The Firestore adapter prepares a reference containing only the key. The original view still has the name.</p>
-<div class="links"><a href="https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/lib-firestore.mts">View the program <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a><a href="https://github.com/fjellgrunn/example-node/releases/tag/v0.1.0">Get the lab <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-<div><div class="ey">Observed on Node 22 + 24</div><p><strong>The stored reference keeps player 0. The view keeps Mira’s name.</strong></p>
-<p>The program runs the projection locally. It never opens a Firestore connection and cannot show transaction, permission or index behavior.</p></div></section>
-<section class="spread" id="decision">
-<div><div class="ey">Choosing a component</div><h2>When to use Firestore</h2>
-<p>Address a nested document by its full route and create a record without silently replacing the old one.</p>
-<p>Choose one identifier type per path segment. Validate indexes and permissions in your application. Deleting a parent can leave subcollections.</p>
-<div class="links"><a href="https://getfjell.com/navigator.html#choose">Compare options →</a><a href="https://getfjell.com/agents/lib-firestore.json">For agents (JSON)</a></div></div>
-<div><div class="ey">Field Library / Create</div>
-<h2>Is it safe to repeat a create?</h2>
-<p>In an emulator, race two creates at the same route. Confirm one wins and a sibling parent is untouched.</p>
-<div class="links"><a href="https://getfjell.com/books.html#route-create">Read the chapters →</a><a href="https://github.com/fjellgrunn/lib-firestore/tree/77f279f8e574a36af02852fab3192cb6e4354905">TypeScript v5.0.0 source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-</section>
-<section class="band"><div class="ey">Library map</div>
-<h2>What connects to Firestore?</h2>
-<a href="https://getfjell.com/architecture.html#part-lib-firestore">See all the connections →</a>
-<div class="near"><a href="https://getfjell.com/lib.html"><img class="print" src="lib.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Lib →</strong><span>Composes server-side operations with validators, lifecycle hooks, finders, actions and facets.</span></a><a href="https://getfjell.com/registry.html"><img class="print" src="registry.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Registry →</strong><span>Connects configured instances by coordinate so related operations can find the right library.</span></a><a href="https://getfjell.com/lib-sequelize.html"><img class="print" src="lib-sequelize.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Sequelize →</strong><span>Implements Fjell library operations using Sequelize models and associations.</span></a></div>
+<section class="notes" id="decision">
+<div><h2>Store Items in Firestore</h2>
+<p>Use a transaction or a supported write precondition for concurrent changes. Deleting a document can leave its subcollections in place. Test the cleanup policy explicitly.</p>
+<h3>What to verify</h3><p>Use a disposable emulator. Issue two create requests for one path and check the final document. Repeat under another parent. Verify production permissions independently of emulator results.</p>
+<p><a href="https://getfjell.com/lib-firestore.html#reference-check">Implementation checks</a> · <a href="https://getfjell.com/agents.html#guide-lib-firestore">API guide for agents</a></p>
+</div>
+<div><h2>Related libraries</h2><ul><li><a href="https://getfjell.com/lib.html">Validate a change before writing</a></li><li><a href="https://getfjell.com/registry.html">Resolve an operation by coordinate</a></li><li><a href="https://getfjell.com/lib-sequelize.html">Map an Item to SQL</a></li><li><a href="https://getfjell.com/lib-gcs.html">Object names and conditional writes</a></li></ul>
+<p><a href="https://getfjell.com/architecture.html#part-lib-firestore">Dependencies</a> · <a href="https://getfjell.com/navigator.html#choose">Compare adapters</a></p>
+</div>
 </section>
 </main>
-<footer><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/diagrams.html">All diagrams</a><a href="https://getfjell.com/verification.html">Tested revisions</a></footer>
-</body></html>
+<footer><a href="https://getfjell.com/items.html">Items and keys</a><a href="https://getfjell.com/storage.html">Storage adapters</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/example-node.html#case-lib-firestore">Node.js Lab</a><a href="https://getfjell.com/agents/lib-firestore.json">API metadata (JSON)</a></footer>
+</body>
+</html>
