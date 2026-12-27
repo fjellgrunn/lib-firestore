@@ -7,7 +7,7 @@
   "distribution": {
     "name": "@fjell/lib-firestore",
     "channel": "npm",
-    "version": "5.0.1",
+    "version": "5.1.0",
     "entry": "AGENTS.md"
   },
   "decision": {
@@ -18,7 +18,8 @@
   "integration": {
     "surface": [
       "createCoordinate",
-      "stripReferenceItems"
+      "stripReferenceItems",
+      "FirestoreDecisionStore"
     ],
     "approach": "Keep the reference key when preparing the persisted form and avoid storing a resolved display record by accident. Test this transformation separately from document creation. Only an emulator write exercises the backend create precondition.",
     "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."

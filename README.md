@@ -4,11 +4,13 @@
 
 # @fjell/lib-firestore
 
+**Release 5.1.0** · [Store Decisions in Firestore](DECISIONS.md) with `@fjell/lib-firestore/decisions`.
+
 > Map an Item to a document. Race two creates for the same key and check that the surviving document is complete and belongs to its parent.
 
 ## Which part of a populated reference belongs in a document?
 
-**[@fjell/lib-firestore@5.0.0](https://github.com/fjellgrunn/lib-firestore/tree/77f279f8e574a36af02852fab3192cb6e4354905) · Node.js 22 + 24**
+**[@fjell/lib-firestore@5.1.0](https://github.com/fjellgrunn/lib-firestore/releases/tag/v5.1.0) · Node.js 22 + 24**
 
 The stored reference keeps player 0. The view keeps Mira’s name.
 

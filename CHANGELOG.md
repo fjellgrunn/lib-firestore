@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.1.0] - 2026-12-27
+
+### Added
+
+- Add `@fjell/lib-firestore/decisions` as an opt-in entry point. Write decision scopes using create and update-time preconditions with a Firestore server client. Existing Item APIs remain unchanged.
+
 All notable changes to `@fjell/lib-firestore` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
