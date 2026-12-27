@@ -1,6 +1,6 @@
 {
   "name": "@fjell/lib-firestore",
-  "version": "5.0.1",
+  "version": "5.1.0",
   "type": "module",
   "keywords": [
     "library",
@@ -20,10 +20,14 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./decisions": {
+      "types": "./dist/decisions/index.d.ts",
+      "import": "./dist/decisions/index.js"
     }
   },
   "scripts": {
-    "build": "node build.js && node scripts/build-with-types.js",
+    "build": "node build.js && node scripts/build-with-types.js && npm run build:decisions",
     "dev": "concurrently \"node build.js --watch\" \"node scripts/build-with-types.js\"",
     "lint": "eslint . --ext .ts --fix",
     "clean": "rm -rf dist",
@@ -34,7 +38,9 @@
     "docs:dev": "cd docs && npm run dev",
     "docs:build": "cd docs && npm run build",
     "docs:preview": "cd docs && npm run preview",
-    "docs:test": "cd docs && npm run test"
+    "docs:test": "cd docs && npm run test",
+    "build:decisions": "tsc -p tsconfig.decisions.json",
+    "test:decisions": "node --test check/decisions.mjs"
   },
   "dependencies": {
     "@fjell/core": "5.0.3",
@@ -77,6 +83,7 @@
     "guide",
     "AGENTS.md",
     "FJELL_AGENT.json",
-    "agent"
+    "agent",
+    "DECISIONS.md"
   ]
 }

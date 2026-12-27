@@ -1,4 +1,4 @@
-# Using @fjell/lib-firestore 5.0.1 with an agent
+# Using @fjell/lib-firestore 5.1.0 with an agent
 
 A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.
 
@@ -43,3 +43,7 @@ The consumer test uses the supported Firestore client. Keep the emulator project
 In an emulator, race two creates at the same route. Confirm one wins and a sibling parent is untouched.
 
 Include the failing assertion, the smallest change, the passing check and what remains unverified. Keep synthetic fixtures separate from customer data. If you only read the [machine-readable decision](https://getfjell.com/agents/lib-firestore.json), label the result as a proposal.
+
+## Decision storage
+
+Use the [decision store guide](DECISIONS.md) for this release. Exercise the component contract and the cross-store checks with disposable data. The application owns the scope and the complete record history.
